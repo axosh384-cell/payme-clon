@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pay Me Clone - Header</title>
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Tailwind config for custom animation
+      tailwind.config = {
+        theme: {
+          extend: {
+            keyframes: {
+              wiggle: {
+                '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                '25%': { transform: 'translateY(-1px) rotate(-2deg)' },
+                '50%': { transform: 'translateY(1px) rotate(2deg)' },
+                '75%': { transform: 'translateY(-0.5px) rotate(-1deg)' },
+              },
+            },
+            animation: {
+              wiggle: 'wiggle 1.6s ease-in-out infinite',
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-teal-400/90 flex flex-col pt-20 pb-24">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-4 pt-6">
+      <div class="flex items-center justify-between">
+        <!-- Left: MZ circle -->
+        <button id="btnAccount" class="w-10 h-10 rounded-full bg-lime-500 text-white font-semibold grid place-items-center shadow-md focus:outline-none focus:ring-2 focus:ring-white/60" title="Akkount">
+          MZ
+        </button>
+
+        <!-- Right side: face + icons -->
+        <div class="flex items-center gap-4 text-white/95">
+          <!-- animated face avatar (moved to right) -->
+          <div class="relative">
+            <div class="w-10 h-10 rounded-full bg-amber-200 grid place-items-center border border-amber-300 shadow-sm animate-wiggle select-none">
+              <span class="text-2xl" aria-hidden="true">🧔🏽‍♂️</span>
+            </div>
+          </div>
+          <button id="btnSearch" class="hover:opacity-90 focus:outline-none" title="Qidiruv">
+            <!-- search icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            
+          </button>
+          <button id="btnBell" class="hover:opacity-90 focus:outline-none" title="Xabarlar">
+            <!-- bell icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+            </svg>
+            
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Balance block (not fixed) -->
+    <div class="px-4 mt-4 text-center text-white">
+      <p class="text-white/90 text-lg">Umumiy balans</p>
+      <div class="mt-3 flex items-center justify-center gap-3">
+        <button id="btnToggleBalance" class="text-white/90 hover:text-white focus:outline-none" title="Balansni ko'rish/yashirish">
+          <!-- eye-off -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7">
+            <path d="M3.53 2.47a.75.75 0 0 0-1.06 1.06l18 18a.75.75 0 1 0 1.06-1.06L17.28 16.28A10.52 10.52 0 0 0 21.75 12S18.5 5.25 12 5.25c-1.58 0-3.03.34-4.32.91L3.53 2.47ZM6.72 9.47 4.1 6.85A10.52 10.52 0 0 0 2.25 12S5.5 18.75 12 18.75c1.54 0 2.96-.33 4.23-.88l-2.6-2.6a5.25 5.25 0 0 1-6.91-5.8Z"/>
+          </svg>
+        </button>
+        <h1 id="balanceText" class="text-4xl sm:text-5xl font-bold tracking-wide">265 621 <span class="text-white/90 text-xl align-end">so'm</span></h1>
+        <button class="text-white/90 hover:text-white focus:outline-none" title="Ko'proq">
+          <!-- dots -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+            <path d="M12 6.75a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm0 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm0 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
+          </svg>
+        </button>
+      </div>
+      <p class="mt-2 text-white/90">Noyabrdagi chiqim - <span class="font-medium">980 665</span> so'm</p>
+    </div>
+
+    <!-- Quick actions: Cards, Payme GO, QR -->
+    <section class="px-6 mt-6">
+      <div class="grid grid-cols-3 gap-3 text-center text-white">
+        <!-- Kartalarim -->
+        <button id="btnCards" class="group">
+          <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-teal-600 grid place-items-center shadow-md group-active:scale-95 transition">
+            <!-- card icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+            </svg>
+            
+          </div>
+          <p class="mt-2 text-xs sm:text-sm">Kartalarim</p>
+        </button>
+
+        <!-- Payme GO -->
+        <button id="btnGo" class="group">
+          <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-teal-600 grid place-items-center shadow-md group-active:scale-95 transition">
+            <!-- GO letters icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 sm:w-9 sm:h-9">
+              <path d="M9 7.5a4.5 4.5 0 1 0 0 9h1.25a.75.75 0 0 0 0-1.5H9a3 3 0 1 1 2.82-4H9.75a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 .75-.75v-4.5a.75.75 0 0 0-1.5 0v1.45A4.49 4.49 0 0 0 9 7.5Zm7 0a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 1.5A3 3 0 1 1 16 16.5 3 3 0 0 1 16 9Z"/>
+            </svg>
+          </div>
+          <p class="mt-2 text-xs sm:text-sm">Payme GO</p>
+        </button>
+
+        <!-- QR to'lov -->
+        <button id="btnQR" class="group">
+          <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-teal-600 grid place-items-center shadow-md group-active:scale-95 transition">
+            <!-- QR icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 sm:w-9 sm:h-9">
+              <!-- four rounded scan corners -->
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 5h-1a3 3 0 0 0-3 3v1m0 6v1a3 3 0 0 0 3 3h1m10-14h1a3 3 0 0 1 3 3v1m0 6v1a3 3 0 0 1-3 3h-1"/>
+              <!-- center scanning line -->
+              <path stroke-linecap="round" d="M5 12h14"/>
+            </svg>
+          </div>
+          <p class="mt-2 text-xs sm:text-sm">QR to'lov</p>
+        </button>
+      </div>
+    </section>
+
+
+
+    <!-- Services panel (dark) -->
+    <section class="mt-6 bg-slate-900 text-white rounded-t-[28px] pt-8 pb-10 relative overflow-hidden">
+      <!-- Cashback banner styled like a top pill inside the panel -->
+      <div class="mx-4 -mt-5">
+        <div class="bg-cyan-400 text-slate-900 font-semibold rounded-full h-10 flex items-center justify-center gap-1 shadow">
+          <span>38 943</span>
+          <span class="font-bold">me+</span>
+          <span>keshbekingiz bor</span>
+          <span class="ml-1">›</span>
+        </div>
+      </div>
+
+      <!-- Services grid -->
+      <div class="mt-5 px-4">
+        <h3 class="text-base font-semibold mb-3">Moliyaviy xizmatlar</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-800 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+            <!-- custom composite icon -->
+            <div class="relative w-10 h-10 rounded-xl bg-teal-500">
+              <!-- orange circular badge with up arrow -->
+              <div class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-orange-500 grid place-items-center shadow">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5 text-white"><path d="M12 5 6 11h4v8h4v-8h4L12 5Z"/></svg>
+              </div>
+              <!-- small white chip inside -->
+              <div class="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-2 rounded bg-white/95"></div>
+            </div>
+            <div class="text-sm">
+              <p class="font-medium leading-4">Pul o‘tkazish</p>
+            </div>
+          </div>
+          <div class="bg-slate-800 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-pink-500/20 text-pink-300 grid place-items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M6 7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V7Z"/></svg>
+            </div>
+            <div class="text-sm">
+              <p class="font-medium leading-4">TBC Bankdan kredit</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved payments -->
+      <div class="mt-6 px-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-semibold">Saqlangan to‘lovlar</h3>
+          <button class="text-teal-400 text-sm">Yana</button>
+        </div>
+        <div class="grid grid-cols-3 gap-3 items-start">
+
+          <!-- Saved payment card (Uztelecom) -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+            <!-- icon area (white) -->
+            <div class="h-20 bg-white relative p-3">
+              <!-- cashback percent badge -->
+              <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+              <!-- Uztelecom icon (inline svg placeholder) -->
+              <div class="h-full w-full flex items-center">
+                <svg viewBox="0 0 180 48" class="h-8" xmlns="http://www.w3.org/2000/svg" aria-label="UZTELECOM">
+                  <defs>
+                    <linearGradient id="g" x1="0" x2="1">
+                      <stop offset="0%" stop-color="#00A3E0"/>
+                      <stop offset="100%" stop-color="#2EC4B6"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="24" cy="24" r="18" fill="url(#g)" />
+                  <path d="M24 12c6 3 6 15 0 18c-6-3-6-15 0-18z" fill="#fff" opacity=".9"/>
+                  <text x="50" y="31" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#00A3E0">UZMOBILE</text>
+                </svg>
+              </div>
+            </div>
+            <!-- text area (gray) -->
+            <div class="px-3 py-2 bg-slate-800 text-white">
+              <p class="text-sm truncate">Mening telefon …</p>
+              <p class="text-teal-600 text-xs">26.52 so‘m</p>
+            </div>
+          </div>
+          <!-- Saved payment card (Mars IT School) -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+            <!-- icon area (white) -->
+            <div class="h-20 bg-white relative p-3">
+              <!-- cashback percent badge -->
+              <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+              <!-- Mars IT School icon placeholder -->
+              <div class="h-full w-full flex items-center">
+                <svg viewBox="0 0 160 48" class="h-8" xmlns="http://www.w3.org/2000/svg" aria-label="MARS IT SCHOOL">
+                  <rect x="8" y="8" width="32" height="32" rx="8" fill="#10B981"/>
+                  <path d="M18 30l5-12 5 12 2-5h4l-6 7h-6l-4-4z" fill="#fff"/>
+                  <text x="52" y="30" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111827">MARS IT</text>
+                </svg>
+              </div>
+            </div>
+            <!-- text area (gray) -->
+            <div class="px-3 py-2 bg-slate-800 text-white">
+              <p class="text-sm truncate">Mars IT School — oylik to‘lov</p>
+              <p class="text-teal-600 text-xs">1 090 000 so‘m</p>
+            </div>
+          </div>
+          <!-- Small add tile -->
+          <button class="h-24 rounded-2xl flex flex-col gap-2 items-center justify-end text-teal-400">
+            <span class="inline-grid items-center w-8 h-8 rounded-lg bg-teal-500 text-slate-800 text-xl">+</span>
+            <span class="text-xs text-white">Qo‘shish</span>
+          </button>
+        </div>
+      </div>
+      <!-- Carousel (11 items) under saved payments, inside dark panel -->
+      <div class="mt-5 px-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-base font-semibold">Aksiya va yangiliklar</h3>
+        </div>
+        <div id="carouselContainer" class="relative overflow-hidden">
+          <div id="carouselTrack" class="flex gap-3 will-change-transform transition-transform duration-700 ease-out">
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/1.jpg" alt="slide-1" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/2.jpg" alt="slide-2" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/3.jpg" alt="slide-3" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/4.jpg" alt="slide-4" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/5.jpg" alt="slide-5" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/6.jpg" alt="slide-6" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/7.jpg" alt="slide-7" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/8.jpg" alt="slide-8" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/9.jpg" alt="slide-9" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/10.jpg" alt="slide-10" class="w-full h-full object-cover" /></div>
+            <div class="slide-card rounded-[22px] overflow-hidden shrink-0 w-[155px] h-[115px]"><img src="./images/11.jpg" alt="slide-11" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+      </div>
+
+
+          <!-- AFTER CAROUSEL: New block as in screenshot -->
+    <section class="mt-6 px-4">
+      <h3 class="text-base font-semibold text-white/95 mb-3">Mening uyim</h3>
+      <div class="bg-slate-800 text-white rounded-2xl p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-teal-500 grid place-items-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+          </div>
+          <div>
+            <p class="font-semibold">"Mening uyim" ni qo‘shing</p>
+            <p class="text-sm text-white/70 -mt-0.5">Uyingiz uchun barcha to‘lovlar bir joyda</p>
+          </div>
+        </div>
+        <button class="text-teal-400 font-medium">Qo‘shish</button>
+      </div>
+    </section>
+
+    <section class="mt-6 px-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-semibold text-white/95">Xizmatlar to’lovi</h3>
+        <button class="text-teal-400 text-sm">Yana</button>
+      </div>
+      <div class="flex gap-3 overflow-x-auto no-scrollbar py-1">
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center text-white/80">
+            <!-- clipboard-list icon for Ko'p qo'llaniladiganlar -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M9 2a2 2 0 0 0-2 2H6a3 3 0 0 0-3 3v11a3 3 0 0 1 3 3H9a3 3 0 0 1 3-3V7a3 3 0 0 1-3-3h-1a2 2 0 0 0-2-2H9Zm0 2h6v2H9V4Zm0 6h6v2H9v-2Zm0 4h6v2H9v-2Zm-2-4h1v2H7v-2Zm0 4h1v2H7v-2Z"/></svg>
+            <p class="text-center text-xs leading-4">Ko‘p qo‘llaniladiganlar</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- mobile phone icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M8 3h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm4 17a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z"/></svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">Mobil operatorlar</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center text-white/80">
+            <!-- globe icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 0 1 7.75 6H12V4Zm0 8v8a8 8 0 0 1 0-16v8Zm2 8v-8h5.75A8 8 0 0 1 14 20Z"/></svg>
+            <p class="text-center text-xs leading-4">Internet provayderlar</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- bolt for utilities -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">Komunal xizmatlari</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- government building -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M12 2 2 7v2h20V7L12 2Zm-7 6h2v8H5V8Zm4 0h2v8H9V8Zm4 0h2v8h-2V8Zm4 0h2v8h-2V8ZM3 17h18v3H3v-3Z"/></svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">Davlat xizmatlari</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- phone handset -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h2.49a1 1 0 0 1 1 1c0 1.22.2 2.42.57 3.57a1 1 0 0 1-.24 1.02l-1.2 1.2Z"/></svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">Telefoniya</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- tv display -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm6 14h4v2h-4v-2Z"/></svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">Televideniya va onlayn uzatuv</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- cloud services -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M6 18a4 4 0 0 1 0-8 5 5 0 0 1 9.9-1A4 4 0 1 1 18 18H6Z"/></svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">Onlayn xizmatlar</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- megaphone -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2"><path d="M21 8v8l-8 3V5l8 3ZM3 10h8v4H3v-4Zm8 7H9l-2 2H5l2-2H3v-2h8v2Z"/></svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">E'lon va reklama</p>
+          </div>
+        </div>
+        <div class="min-w-[132px] rounded-2xl bg-slate-800 text-white p-4 relative">
+          <div class="absolute top-2 right-2 bg-cyan-400 text-slate-900 text-xs font-semibold rounded-full px-2 py-0.5">1%</div>
+          <div class="grid place-items-center flex flex-col text-white/80">
+            <!-- credit card icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 mb-2">
+              <path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm3-1h12a1 1 0 0 1 1 1v2H5V6a1 1 0 0 1 1-1Zm-1 6h14v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-6Zm3 4h3v2H8v-2Z"/>
+            </svg>
+            <p class="text-center text-xs leading-4 max-w-[80px]">Bank kreditlarini to'lash</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 px-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-white/95">Oxirgi tranzaksiyalar</h3>
+        <button class="text-teal-400 text-sm">Yana</button>
+      </div>
+      <!-- Transactions list card -->
+      <div class="mt-3 bg-slate-800 rounded-2xl p-3">
+        <!-- item 1 -->
+        <div class="flex items-center justify-between py-3 border-b border-slate-700">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-white grid place-items-center text-slate-700">
+              <!-- bank placeholder icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M12 2 3 6v2h18V6l-9-4Zm-7 8h2v8H5v-8Zm4 0h2v8H9v-8Zm4 0h2v8h-2v-8Zm4 0h2v8h-2v-8ZM3 20h18v2H3v-2Z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-white/90 text-sm truncate">MAMIROV IKROM QUROQQ...</p>
+              <p class="text-red-300 text-sm">-10 000 so‘m</p>
+            </div>
+          </div>
+          <p class="text-xs text-white/50 shrink-0">22 Nov, 14:12</p>
+        </div>
+        <!-- item 2 -->
+        <div class="flex items-center justify-between py-3 border-b border-slate-700">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-white grid place-items-center text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M12 2 3 6v2h18V6l-9-4Zm-7 8h2v8H5v-8Zm4 0h2v8H9v-8Zm4 0h2v8h-2v-8Zm4 0h2v8h-2v-8ZM3 20h18v2H3v-2Z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-white/90 text-sm truncate">SAIDOV SHUKHRAT</p>
+              <p class="text-red-300 text-sm">-15 000 so‘m</p>
+            </div>
+          </div>
+          <p class="text-xs text-white/50 shrink-0">22 Nov, 14:10</p>
+        </div>
+        <!-- item 3 -->
+        <div class="flex items-center justify-between py-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-slate-600 grid place-items-center text-white">
+              <!-- generic device icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 3v10h10V6H7Z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-white/90 text-sm truncate">AVTOMATLASH TIRILGAN ...</p>
+              <p class="text-red-300 text-sm">-1 700 so‘m</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <p class="text-xs text-white/50">22 Nov, 13:39</p>
+            <span class="text-xs text-slate-900 bg-teal-400 rounded-full px-2 py-0.5">+1 700 so‘m</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Widgets button -->
+      <div class="px-2 mt-3">
+        <button class="w-full rounded-xl bg-teal-600/20 text-teal-400 font-medium flex justify-center items-center gap-3 py-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          Vidjetlarni sozlash
+        </button>
+      </div>
+    </section>
+
+    <!-- Messages placeholder section -->
+    <main id="messagesSection" class="hidden bg-white rounded-t-2xl p-6 grow">
+      <h2 class="text-xl font-semibold mb-2">Xabarlar</h2>
+      <p class="text-gray-600">Hozircha bo'sh. Keyinroq to'ldiramiz.</p>
+    </main>
+
+    <!-- Cards Section -->
+    <section id="cardsSection" class="hidden bg-white rounded-t-2xl p-6 grow">
+      <h2 class="text-xl font-semibold mb-2">Kartalarim</h2>
+      <p class="text-gray-600">Bu yerda kartalar roʻyxati bo‘ladi.</p>
+    </section>
+
+    <!-- Payme GO Section -->
+    <section id="goSection" class="hidden bg-white rounded-t-2xl p-6 grow">
+      <h2 class="text-xl font-semibold mb-2">Payme GO</h2>
+      <p class="text-gray-600">GO bo‘limi funksiyalari bu yerda chiqadi.</p>
+    </section>
+
+    <!-- QR Pay Section -->
+    <section id="qrSection" class="hidden bg-white rounded-t-2xl p-6 grow">
+      <h2 class="text-xl font-semibold mb-2">QR to'lov</h2>
+      <p class="text-gray-600">QR skaneri UI sini keyinroq qo‘shamiz.</p>
+    </section>
+
+    <!-- Account modal -->
+    <div id="accountModal" class="fixed inset-0 hidden bg-black/50 items-center justify-center p-4">
+      <div class="bg-white rounded-2xl w-full max-w-sm p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-semibold">Mening akkauntim</h3>
+          <button id="closeAccount" class="text-gray-500 hover:text-gray-700">✕</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-lime-500 text-white font-semibold grid place-items-center">MZ</div>
+          <div>
+            <p class="font-medium">MZ</p>
+            <p class="text-sm text-gray-500">Akkaunt ma'lumotlari</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search overlay -->
+    <div id="searchOverlay" class="fixed inset-0 hidden bg-black/60 p-6">
+      <div class="max-w-lg mx-auto mt-10">
+        <input id="searchInput" type="text" placeholder="Qidiruv..." class="w-full rounded-xl p-4 text-base outline-none bg-white shadow" />
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+    
+    <!-- Fixed Bottom Navigation -->
+    <footer id="bottomNav" class="fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md border-t border-slate-800">
+      <div class="mx-auto max-w-md px-3 py-2">
+        <ul class="grid grid-cols-5 text-xs text-white/70">
+          <li>
+            <button class="nav-item w-full flex flex-col items-center gap-1 py-2 text-teal-400" data-tab="home" title="Asosiy">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path d="M12 3 2 11h2v9h6v-6h4v6h6v-9h2L12 3Z"/></svg>
+              <span>Asosiy</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item w-full flex flex-col items-center gap-1 py-2" data-tab="transfer" title="O'tkazma">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M7 7h10l-3-3h3l5 5-5 5h-3l3-3H7V7Zm10 10H7l3 3H7l-5-5 5-5h3l-3 3h10v4Z"/></svg>
+              <span>O'tkazma</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item w-full flex flex-col items-center gap-1 py-2" data-tab="pay" title="To'lov">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7Zm2 1v2h14V8H5Zm0 4v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3H5Zm3 3h3v2H8v-2Z"/></svg>
+              <span>To'lov</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item w-full flex flex-col items-center gap-1 py-2" data-tab="services" title="Servislar">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M3 3h8v8H3V3Zm10 0h8v8h-8V3ZM3 13h8v8H3v-8Zm10 0h8v8h-8v-8Z"/></svg>
+              <span>Servislar</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item w-full flex flex-col items-center gap-1 py-2" data-tab="history" title="Kirim-chiqim">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2Zm1 5h-2v6l5 3 1-1.73-4-2.27V7Z"/></svg>
+              <span>Kirim-chiqim</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
